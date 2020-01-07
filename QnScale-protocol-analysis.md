@@ -33,7 +33,7 @@ properties: (2) ["WriteWithoutResponse", "Write"]
 cond: data[0]==0x12 && len(data) >=15
 
 0 : cmdid
-1 :
+1 : length
 2 : scaleType
 
 9 : scaleVersion
@@ -121,7 +121,7 @@ unit : 0x01 1 = kg?
 interval : 0x10 16
 height: 0xac 172
 age: 0x1e 30
-gender: 1(male), 9 (female)
+gender: 1(male), 0 (female)
 checksum : sum all previous bytes 0c
 
 
@@ -314,3 +314,19 @@ case 16:
                 }
             }
             break;
+
+targetUnit, interval == res50, res500
+protected BleScaleData buildData(double allWeight, Date measureDate, int resistance50, int resistance500, boolean hasMeasuredResistance) {
+        BleScaleData data = new BleScaleData();
+        data.setHasMeasured(hasMeasuredResistance);
+        data.setWeight(allWeight);
+        data.setMeasureTime(measureDate);
+        data.setResistance50(resistance50);
+        data.setResistance500(resistance500);
+        data.setTrueResistance50(resistance50);
+        data.setTrueResistance500(resistance500);
+        data.setMac(this.mScale.getMac());
+        data.setMethod(this.mScale.getAlgorithm());
+        return data;
+    }
+
